@@ -43,7 +43,10 @@ spec:
   pullSecretRef:
     name: pull-secret
   runningCount: 0
-  size: 2
+  # No standbys maintained: nothing claims 4.22 yet (reserved for the future
+  # periodic/release-branch migration; claims would still trigger on-demand
+  # installs up to maxSize). Re-arm with size 2-3 when that migration lands.
+  size: 0
   skipMachinePools: true
 status:
   ready: 0

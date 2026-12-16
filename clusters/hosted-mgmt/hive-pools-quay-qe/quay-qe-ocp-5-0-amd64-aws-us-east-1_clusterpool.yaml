@@ -42,7 +42,11 @@ spec:
   pullSecretRef:
     name: pull-secret
   runningCount: 0
-  size: 2
+  # 3 standbys cover the measured master-presubmit demand (~3 claims/day per
+  # cloud, bursts of 3-4 concurrent starts); the rare 4th concurrent claim
+  # waits for an on-demand install within maxSize 4, matching the IPI latency
+  # it replaces. maxSize 4 also matches the QE vCPU quota exactly.
+  size: 3
   skipMachinePools: true
 status:
   ready: 0
